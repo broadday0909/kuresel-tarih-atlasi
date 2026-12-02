@@ -643,13 +643,11 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
       }
     }
 
-    /* Sürükleme & Düşük Grafik Modu DOM/CSS Optimizasyonları */
+    /* Sürükleme & Düşük Grafik Modu DOM/CSS Optimizasyonları: Pinler ve etiketler sürüklerken asla gizlenmez */
     body.low-gfx-mode.is-pointer-dragging .pin-label,
     body.low-gfx-mode.is-pointer-dragging .pin-stem,
     body.cpu-fallback-mode.is-pointer-dragging .pin-label,
     body.cpu-fallback-mode.is-pointer-dragging .pin-stem {
-      visibility: hidden !important;
-      opacity: 0 !important;
       transition: none !important;
     }
 
@@ -12435,17 +12433,16 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
     let _pinCullTimer = null;
     function filterPinsForPerformance(list) {
       if (!Array.isArray(list) || list.length <= 70) return list;
-      const isLow = (typeof ATLAS_GPU_CONFIG !== 'undefined' && (ATLAS_GPU_CONFIG.tier === 'potato' || ATLAS_GPU_CONFIG.tier === 'low'))
-        || document.body.classList.contains('potato-gfx-mode')
-        || document.body.classList.contains('low-gfx-mode');
-      if (!isLow) return list;
+      const isPotato = (typeof ATLAS_GPU_CONFIG !== 'undefined' && ATLAS_GPU_CONFIG.tier === 'potato')
+        || document.body.classList.contains('potato-gfx-mode');
+      if (!isPotato) return list;
       const pov = (typeof world !== 'undefined' && world && typeof world.pointOfView === 'function')
         ? world.pointOfView()
         : { lat: 36, lng: 28, altitude: 1.85 };
       const cLat = (pov.lat || 0) * Math.PI / 180;
       const cLng = (pov.lng || 0) * Math.PI / 180;
       const cosCLat = Math.cos(cLat), sinCLat = Math.sin(cLat);
-      const maxPins = (pov.altitude || 1.85) < 1.1 ? 85 : 55;
+      const maxPins = (pov.altitude || 1.85) < 1.1 ? 110 : 85;
       const keepSpecial = [];
       const scored = [];
       for (let i = 0; i < list.length; i++) {
@@ -12458,8 +12455,8 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
         const lat = (d.lat || 0) * Math.PI / 180;
         const lng = (d.lng || 0) * Math.PI / 180;
         const cosDist = sinCLat * Math.sin(lat) + cosCLat * Math.cos(lat) * Math.cos(lng - cLng);
-        // Ön yarımküre filtresi (~78° açı içi: cos(78°) ≈ 0.20)
-        if (cosDist < 0.18) continue;
+        // Geniş yarımküre filtresi (~105° açı içi) — kaydırırken yan kıtalar boş kalmaz
+        if (cosDist < -0.25) continue;
         const prio = (typeof LOCATION_PRIORITY !== 'undefined' && LOCATION_PRIORITY.has(d.id)) ? LOCATION_PRIORITY.get(d.id) : i;
         scored.push({ d, score: cosDist * 1000 - prio * 0.6 });
       }
@@ -12472,10 +12469,9 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
     }
 
     function scheduleLowGfxPinRefresh() {
-      const isLow = (typeof ATLAS_GPU_CONFIG !== 'undefined' && (ATLAS_GPU_CONFIG.tier === 'potato' || ATLAS_GPU_CONFIG.tier === 'low'))
-        || document.body.classList.contains('potato-gfx-mode')
-        || document.body.classList.contains('low-gfx-mode');
-      if (!isLow || !world || typeof getFilteredLocations !== 'function') return;
+      const isPotato = (typeof ATLAS_GPU_CONFIG !== 'undefined' && ATLAS_GPU_CONFIG.tier === 'potato')
+        || document.body.classList.contains('potato-gfx-mode');
+      if (!isPotato || !world || typeof getFilteredLocations !== 'function') return;
       const pov = world.pointOfView();
       const key = Math.round((pov.lat || 0) / 10) + ':' + Math.round((pov.lng || 0) / 10) + ':' + ((pov.altitude || 2) < 1.1 ? 1 : 0);
       if (key === _lastPinCullPovKey) return;
