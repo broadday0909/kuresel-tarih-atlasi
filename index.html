@@ -660,11 +660,7 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
       transition: none !important;
     }
 
-    /* Dokunma/sürükleme sırasında pin katmanı gizlenmez; pointer-events zaten kapalı tutulur */
-    body.cpu-fallback-mode.is-pointer-dragging #globeViz .scene-container > div:not(:first-child),
-    body.low-gfx-mode.is-pointer-dragging #globeViz .scene-container > div:not(:first-child) {
-      pointer-events: none !important;
-    }
+    /* Dokunma/sürükleme sırasında pin tıklamaları engellenmez */
 
     body.cpu-fallback-mode .pin-anchor-root,
     body.low-gfx-mode .pin-anchor-root,
@@ -12988,11 +12984,12 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
         });
       }
 
-      // Pinlerin üzerinden doğrudan küreyi kaydırabilme (drag-through-pins) için pointer olay yönlendiricisi
+      // Pinlerin üzerinden doğrudan küreyi kaydırabilme (drag-through-pins):
+      // Yalnızca 6px üzeri sürükleme algılandığında canvas'a aktarılır; normal tıklama/dokunma pini anında açar.
       window._atlasPinDragMoved = false;
       const _activePinPointers = new Map();
       const _forwardPointerToCanvas = (type, e) => {
-        if (!canvas || e.target === canvas || e._atlasForwarded) return;
+        if (!canvas || e._atlasForwarded) return;
         try {
           const fwd = new PointerEvent(type, {
             pointerId: e.pointerId,
@@ -13032,18 +13029,23 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
           wakeGlobeRenderer('pointerdown', 1200);
           if (canvas && e.target !== canvas) {
             window._atlasPinDragMoved = false;
-            _activePinPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-            _forwardPointerToCanvas('pointerdown', e);
+            _activePinPointers.set(e.pointerId, { x: e.clientX, y: e.clientY, started: false, downEvent: e });
           }
         }, { capture: true, passive: true });
 
         window.addEventListener('pointermove', (e) => {
           if (e._atlasForwarded || !_activePinPointers.has(e.pointerId)) return;
-          const start = _activePinPointers.get(e.pointerId);
-          if (!window._atlasPinDragMoved && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) {
-            window._atlasPinDragMoved = true;
+          const st = _activePinPointers.get(e.pointerId);
+          if (!st.started) {
+            if (Math.hypot(e.clientX - st.x, e.clientY - st.y) > 6) {
+              st.started = true;
+              window._atlasPinDragMoved = true;
+              _forwardPointerToCanvas('pointerdown', st.downEvent);
+              _forwardPointerToCanvas('pointermove', e);
+            }
+          } else {
+            _forwardPointerToCanvas('pointermove', e);
           }
-          _forwardPointerToCanvas('pointermove', e);
         }, { capture: true, passive: true });
 
         container.addEventListener('wheel', (e) => {
@@ -13074,11 +13076,12 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
       }
       const handlePointerRelease = (e) => {
         if (e && !e._atlasForwarded && _activePinPointers.has(e.pointerId)) {
-          _forwardPointerToCanvas(e.type || 'pointerup', e);
-          _activePinPointers.delete(e.pointerId);
-          if (window._atlasPinDragMoved) {
+          const st = _activePinPointers.get(e.pointerId);
+          if (st.started) {
+            _forwardPointerToCanvas(e.type || 'pointerup', e);
             setTimeout(() => { window._atlasPinDragMoved = false; }, 120);
           }
+          _activePinPointers.delete(e.pointerId);
         }
         if (isPointerDragging) {
           isPointerDragging = false;
