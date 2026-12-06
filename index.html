@@ -348,6 +348,15 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
       box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
     }
 
+    .pin-anchor-root,
+    .atlas-pin-wrapper,
+    .war-branch-wrapper,
+    .tactical-point-wrapper {
+      touch-action: none !important;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
     .atlas-pin-wrapper {
       position: absolute;
       left: 0;
@@ -9987,6 +9996,732 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
         coverImage: "https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=1000&q=85",
         fallbackImage: createAICoverIllustration({ title: "SVALBARD", subtitle: "Arktik ve Küresel Tohum Deposu", era: "1596 - 2008", primaryColor: "#0369a1", secondaryColor: "#0f172a", accentColor: "#7dd3fc", icon: "🌱", regionTag: "KUZEY KUTBU" }),
         imageCaption: "Arktik buzulları arasında Svalbard ve Küresel Tohum Deposu."
+      },
+      // ==================== KÜRESEL BOŞLUKLARI DOLDURAN 25 YENİ DURAK (TOPLAM 225) ====================
+      {
+        id: "azores",
+        city: "Azor Adaları",
+        country: "Portekiz",
+        region: "avrupa",
+        regionLabel: "Avrupa & Atlantik",
+        flag: "🇵🇹",
+        lat: 37.7412,
+        lng: -25.6756,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1427",
+        title: "Orta Atlantik'in Volkanik Kavşağı ve Keşifler Üssü",
+        category: "tarih",
+        categoryLabel: "Coğrafi Keşifler",
+        icon: "🌋",
+        description: "Atlas Okyanusu'nun tam ortasında yer alan Azor Takımadaları, 15. yüzyılda Portekizli denizciler tarafından keşfedilerek Avrupa ile Amerika arasındaki kadim deniz yollarının en kritik ikmal ve seyir üssü haline geldi.",
+        quote: "\"Okyanusun ortasındaki bu yeşil zirveler, Eski Dünya ile Yeni Dünya'yı birbirine bağlayan köprüdür.\"",
+        figuresAndWorks: [
+          "Prens Denizci Henrique",
+          "Ponta Delgada",
+          "Angra do Heroísmo",
+          "Atlas Okyanusu Deniz Yolları"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Atlas Okyanusu'nun ortasında volkanik Azor Adaları."
+      },
+      {
+        id: "tromso",
+        city: "Tromsø (Laponya)",
+        country: "Norveç",
+        region: "avrupa",
+        regionLabel: "Avrupa & Arktik",
+        flag: "🇳🇴",
+        lat: 69.6492,
+        lng: 18.9553,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1794",
+        title: "Kuzey Işıklarının Başkenti ve Arktik Keşif Kapısı",
+        category: "tarih",
+        categoryLabel: "Arktik & Kültür",
+        icon: "🌌",
+        description: "Kuzey Kutup Dairesi'nin 350 km kuzeyinde yer alan Tromsø, Sami halkının kadim kültürüne ve Roald Amundsen'in kutup seferlerine ev sahipliği yaparak 'Kuzeyin Paris'i' unvanını kazanmıştır.",
+        quote: "\"Kutup gecesinin sessizliğinde gökyüzü yeşil alevlerle dans eder.\"",
+        figuresAndWorks: [
+          "Roald Amundsen",
+          "Sami Kültürü",
+          "Arktik Katedrali",
+          "Kuzey Işıkları Gözlemevi"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Kuzey Kutup Dairesi'nde Tromsø ve Aurora Borealis."
+      },
+      {
+        id: "hobart",
+        city: "Hobart (Tazmanya)",
+        country: "Avustralya",
+        region: "asya",
+        regionLabel: "Okyanusya",
+        flag: "🇦🇺",
+        lat: -42.8821,
+        lng: 147.3272,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1642 & 1804",
+        title: "Güney Okyanusu'nun Kapısı ve Kadim Tazmanya",
+        category: "tarih",
+        categoryLabel: "Keşif & Tarih",
+        icon: "⚓",
+        description: "1642'de Abel Tasman tarafından haritalanan Tazmanya'nın başkenti Hobart, 40.000 yıllık Palawa yerli mirası ve Antarktika keşif gemilerinin son uğrak limanı olarak Güney Yarımküre tarihinde özel bir yere sahiptir.",
+        quote: "\"Güney Okyanusu'nun rüzgarları, bu limandan buz kıtasına doğru eser.\"",
+        figuresAndWorks: [
+          "Abel Tasman (1642)",
+          "Palawa Yerli Mirası",
+          "Port Arthur Tarihi Alanı",
+          "Antarktika Seferleri"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Tazmanya'da Wellington Dağı eteklerinde tarihi Hobart limanı."
+      },
+      {
+        id: "portmoresby",
+        city: "Port Moresby",
+        country: "Papua Yeni Gine",
+        region: "asya",
+        regionLabel: "Okyanusya",
+        flag: "🇵🇬",
+        lat: -9.4438,
+        lng: 147.1803,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "MÖ 40.000",
+        title: "800 Dilin ve Kadim Tarımın Doğduğu Melanezya",
+        category: "tarih",
+        categoryLabel: "Antropoloji & Kültür",
+        icon: "🌴",
+        description: "Dünyadaki dilsel çeşitliliğin en yoğun olduğu Papua Yeni Gine, Kuk Bataklığı'ndaki 9.000 yıllık bağımsız tarım izleri ve yüzlerce kadim kabile geleneğiyle insanlık tarihinin canlı arşividir.",
+        quote: "\"Her vadi kendi dilini, her kabile kendi destanını yaşatır.\"",
+        figuresAndWorks: [
+          "Kuk Erken Tarım Alanı",
+          "800+ Yerel Dil",
+          "Hiri Moale Festivali",
+          "Melanezya Denizciliği"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Papua Yeni Gine kıyıları ve kadim Melanezya kültürü."
+      },
+      {
+        id: "samoa",
+        city: "Apia (Samoa)",
+        country: "Samoa",
+        region: "asya",
+        regionLabel: "Okyanusya & Pasifik",
+        flag: "🇼🇸",
+        lat: -13.8333,
+        lng: -171.7667,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "MÖ 1000 & 1890",
+        title: "Polinezya'nın Kalbi ve Robert Louis Stevenson'ın Sığınağı",
+        category: "edebiyat",
+        categoryLabel: "Edebiyat & Pasifik",
+        icon: "📖",
+        description: "Pasifik'in kadim Polinezya navigasyon merkezlerinden Samoa, 'Define Adası'nın yazarı Robert Louis Stevenson'ın ömrünün son yıllarını geçirdiği ve yerliler tarafından 'Tusitala' (Hikaye Anlatıcı) olarak anıldığı edebi adadır.",
+        quote: "\"Geniş ve yıldızlı göğün altında, kazın mezarımı ve bırakın uyuyayım.\" — R. L. Stevenson",
+        figuresAndWorks: [
+          "Robert Louis Stevenson (Tusitala)",
+          "Vailima Malikanesi",
+          "Polinezya Yıldız Navigasyonu",
+          "Fa'a Samoa Geleneği"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Pasifik'in kalbinde Samoa ve Stevenson'ın Vailima mirası."
+      },
+      {
+        id: "montevideo",
+        city: "Montevideo",
+        country: "Uruguay",
+        region: "amerika",
+        regionLabel: "Güney Amerika",
+        flag: "🇺🇾",
+        lat: -34.9011,
+        lng: -56.1645,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1724",
+        title: "Río de la Plata'nın Edebiyat ve Özgürlük Limanı",
+        category: "edebiyat",
+        categoryLabel: "Edebiyat & Kültür",
+        icon: "✒️",
+        description: "Eduardo Galeano, Mario Benedetti ve Juan Carlos Onetti gibi Latin Amerika edebiyatının devlerini yetiştiren Montevideo, 1930'da ilk Dünya Kupası'na ev sahipliği yapmış ve kıtanın en köklü entelektüel limanlarından biri olmuştur.",
+        quote: "\"Tarih asla elveda demez; sadece görüşürüz der.\" — Eduardo Galeano",
+        figuresAndWorks: [
+          "Eduardo Galeano (Latin Amerika'nın Kesik Damarları)",
+          "Mario Benedetti",
+          "Juan Carlos Onetti",
+          "Estadio Centenario (1930)"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Río de la Plata kıyısında Montevideo tarihi merkezi."
+      },
+      {
+        id: "cartagena",
+        city: "Cartagena de Indias",
+        country: "Kolombiya",
+        region: "amerika",
+        regionLabel: "Güney Amerika",
+        flag: "🇨🇴",
+        lat: 10.391,
+        lng: -75.4794,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1533",
+        title: "Karayiplerin Surlu İncisi ve Büyülü Gerçekçilik",
+        category: "edebiyat",
+        categoryLabel: "Edebiyat & Tarih",
+        icon: "🏰",
+        description: "İspanyol İmparatorluğu'nun Karayiplerdeki en güçlü surlu limanı olan Cartagena, Gabriel García Márquez'in 'Kolera Günlerinde Aşk' romanına ilham veren renkli sokakları ve San Felipe Kalesi ile büyülü gerçekçiliğin kalbidir.",
+        quote: "\"Aşkın zamanı yoktur; surların gölgesinde bile yeniden filizlenir.\" — G. García Márquez",
+        figuresAndWorks: [
+          "Gabriel García Márquez",
+          "Kolera Günlerinde Aşk",
+          "Castillo San Felipe de Barajas",
+          "Karayip Surlu Şehri"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Cartagena'nın kolonyal surları ve Karayip kıyısı."
+      },
+      {
+        id: "recife",
+        city: "Recife & Olinda",
+        country: "Brezilya",
+        region: "amerika",
+        regionLabel: "Güney Amerika",
+        flag: "🇧🇷",
+        lat: -8.0476,
+        lng: -34.877,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1537",
+        title: "Brezilya'nın Venedik'i ve İlk Yeni Dünya Sinagogu",
+        category: "tarih",
+        categoryLabel: "Tarih & Mimari",
+        icon: "🏛️",
+        description: "Kuzeydoğu Brezilya'da kanalları ve köprüleriyle tanınan Recife ile barok tepeli Olinda, 1636'da Amerika kıtasının ilk sinagogu Kahal Zur Israel'e ve zengin Afro-Brezilya frevo kültürüne ev sahipliği yapmıştır.",
+        quote: "\"Atlantik'in üç kıtası bu kıyıda müzik, taş ve tarihle birleşti.\"",
+        figuresAndWorks: [
+          "Kahal Zur Israel Sinagogu (1636)",
+          "Olinda Barok Merkezi",
+          "Gilberto Freyre",
+          "Frevo & Maracatu Kültürü"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Kuzeydoğu Brezilya'da tarihi Olinda ve Recife kanalları."
+      },
+      {
+        id: "belem",
+        city: "Belém (Amazon Ağzı)",
+        country: "Brezilya",
+        region: "amerika",
+        regionLabel: "Güney Amerika",
+        flag: "🇧🇷",
+        lat: -1.4558,
+        lng: -48.4902,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1616",
+        title: "Amazon Nehri'nin Okyanusa Açılan Tarihi Kapısı",
+        category: "tarih",
+        categoryLabel: "Coğrafya & Ticaret",
+        icon: "🌿",
+        description: "1616'da Amazon Nehri'nin Atlantik'e döküldüğü deltada kurulan Belém, Ver-o-Peso pazarı ve 19. yüzyıl kauçuk patlaması döneminden kalan Theatro da Paz ile yağmur ormanlarının dünyaya açılan kapısıdır.",
+        quote: "\"Amazon'un tüm sırları bu limandan okyanusa karışır.\"",
+        figuresAndWorks: [
+          "Forte do Presépio (1616)",
+          "Ver-o-Peso Pazarı",
+          "Theatro da Paz",
+          "Amazon Keşif Rotası"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Amazon deltasında tarihi Belém limanı."
+      },
+      {
+        id: "fairbanks",
+        city: "Yukon & Fairbanks",
+        country: "ABD / Kanada",
+        region: "amerika",
+        regionLabel: "Kuzey Amerika",
+        flag: "🇺🇸",
+        lat: 64.8378,
+        lng: -147.7164,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1896",
+        title: "Klondike Altına Hücumu ve Jack London'ın Vahşi Doğası",
+        category: "edebiyat",
+        categoryLabel: "Edebiyat & Tarih",
+        icon: "🐺",
+        description: "1896 Klondike Altına Hücumu'na sahne olan Yukon ve iç Alaska toprakları, Jack London'ın 'Vahşetin Çağrısı' ve 'Beyaz Diş' romanlarına hayat veren zorlu arktik coğrafyadır.",
+        quote: "\"Vahşi doğanın çağrısı, buzun ve ateşin içinden yükselir.\" — Jack London",
+        figuresAndWorks: [
+          "Jack London (Vahşetin Çağrısı)",
+          "Beyaz Diş",
+          "Klondike Altına Hücumu (1896)",
+          "Athabaskan Yerli Kültürü"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Alaska ve Yukon'un karlı taygaları."
+      },
+      {
+        id: "halifax",
+        city: "Halifax",
+        country: "Kanada",
+        region: "amerika",
+        regionLabel: "Kuzey Amerika",
+        flag: "🇨🇦",
+        lat: 44.6488,
+        lng: -63.5752,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1749",
+        title: "Atlantik Kanada'nın Yıldız Kalesi ve Denizcilik Mirası",
+        category: "tarih",
+        categoryLabel: "Denizcilik & Tarih",
+        icon: "⚓",
+        description: "1749'da kurulan Halifax, yıldız biçimli kalesi (Citadel), 1912 Titanik faciasının kurtarma merkezi oluşu ve Pier 21 göçmen iskelesiyle Kuzey Atlantik tarihinin kilit limanıdır.",
+        quote: "\"Kuzey Atlantik'in fırtınalı sularında her geminin sığındığı liman.\"",
+        figuresAndWorks: [
+          "Halifax Citadel Kalesi",
+          "Pier 21 Göçmen Müzesi",
+          "1912 Titanik Denizcilik Arşivi",
+          "Mi'kmaq Yerli Mirası"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Atlantik Kanada kıyısında tarihi Halifax limanı."
+      },
+      {
+        id: "mesaverde",
+        city: "Mesa Verde",
+        country: "ABD",
+        region: "amerika",
+        regionLabel: "Kuzey Amerika",
+        flag: "🇺🇸",
+        lat: 37.2309,
+        lng: -108.4618,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "MS 600–1300",
+        title: "Kanyon Kayalarına Oyulmuş Pueblo Sarayları",
+        category: "tarih",
+        categoryLabel: "Antik Mimari",
+        icon: "🏜️",
+        description: "Colorado'nun dik kanyon duvarlarına Ancestral Pueblo halkı tarafından inşa edilen 600'den fazla taş kaya konutu (Cliff Palace), Kuzey Amerika'nın en etkileyici arkeolojik mimari harikalarından biridir.",
+        quote: "\"Taş ve gökyüzü arasında yükselen kadim Pueblo kenti.\"",
+        figuresAndWorks: [
+          "Cliff Palace (150 Odalı Kaya Sarayı)",
+          "Ancestral Pueblo Halkı",
+          "Kiva Tören Odaları",
+          "UNESCO Dünya Mirası"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Colorado kanyonlarında Mesa Verde kaya yerleşimleri."
+      },
+      {
+        id: "oaxaca",
+        city: "Oaxaca & Monte Albán",
+        country: "Meksika",
+        region: "amerika",
+        regionLabel: "Kuzey Amerika",
+        flag: "🇲🇽",
+        lat: 17.0732,
+        lng: -96.7266,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "MÖ 500",
+        title: "Zapotek Uygarlığı'nın Dağ Tepesindeki Başkenti",
+        category: "tarih",
+        categoryLabel: "Antik Medeniyet",
+        icon: "🗿",
+        description: "MÖ 500'de bir dağ zirvesinin düzleştirilmesiyle kurulan Monte Albán, Zapotek ve Mikstek uygarlıklarının astronomi gözlemevi, hiyeroglif yazıtları ve 1.500 yıllık kesintisiz medeniyet mirasıyla Mezoamerika'nın incilerindendir.",
+        quote: "\"Bulutların halkı Zapotekler, yıldızları dağın zirvesinden okudu.\"",
+        figuresAndWorks: [
+          "Monte Albán Piramitleri",
+          "Zapotek Hiyeroglifleri",
+          "Benito Juárez",
+          "Oaxaca Zanaat & Kültür Mirası"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Meksika'da Zapotek başkenti Monte Albán harabeleri."
+      },
+      {
+        id: "djenne",
+        city: "Cenne (Djenné)",
+        country: "Mali",
+        region: "afrika",
+        regionLabel: "Afrika",
+        flag: "🇲🇱",
+        lat: 13.9061,
+        lng: -4.5553,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "MS 800 & 1907",
+        title: "Dünyanın En Büyük Kerpiç Camii ve Sahra İlim Merkezi",
+        category: "tarih",
+        categoryLabel: "Mimari & İslam Mirası",
+        icon: "🕌",
+        description: "Nijer Nehri deltasında MÖ 250'den beri yerleşim gören Cenne, Timbuktu ile birlikte Batı Afrika'nın en büyük İslam ilim merkezlerinden biri olmuş; tamamen güneşte kurutulmuş kerpiçten yapılan Büyük Cenne Camii ile mimarlık tarihine geçmiştir.",
+        quote: "\"Topraktan yükselen bu mabed, her yıl tüm şehrin elleriyle yeniden sıvanır.\"",
+        figuresAndWorks: [
+          "Büyük Cenne Camii (UNESCO)",
+          "Djenné-Djenno Antik Kenti",
+          "Crépissage Festivali",
+          "Sahra Altın & Kitap Ticareti"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Mali'de dünyanın en büyük kerpiç yapısı Büyük Cenne Camii."
+      },
+      {
+        id: "kampala",
+        city: "Kampala (Buganda)",
+        country: "Uganda",
+        region: "afrika",
+        regionLabel: "Afrika",
+        flag: "🇺🇬",
+        lat: 0.3476,
+        lng: 32.5825,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "14. Yüzyıl",
+        title: "Victoria Gölü'nde Buganda Krallığı ve Kasubi Anıtları",
+        category: "tarih",
+        categoryLabel: "Afrika Tarihi",
+        icon: "👑",
+        description: "Ekvator çizgisi üzerinde, Victoria Gölü'nün kuzey kıyısında yükselen Kampala, 14. yüzyıldan bu yana süregelen Buganda Krallığı'nın merkezi ve organik mimari harikası Kasubi Kraliyet Mezarları'nın evidir.",
+        quote: "\"Büyük Göller'in kalbinde yedi tepeli Buganda mirası.\"",
+        figuresAndWorks: [
+          "Buganda Krallığı",
+          "Kasubi Kraliyet Mezarları (UNESCO)",
+          "Okot p'Bitek (Lawino'nun Şarkısı)",
+          "Victoria Gölü Havzası"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Uganda'da Victoria Gölü ve Buganda kültürel mirası."
+      },
+      {
+        id: "kigali",
+        city: "Kigali",
+        country: "Ruanda",
+        region: "afrika",
+        regionLabel: "Afrika",
+        flag: "🇷🇼",
+        lat: -1.9441,
+        lng: 30.0619,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1907 & 1994",
+        title: "Bin Tepeli Ülkede Hafıza, Barış ve Yeniden Doğuş",
+        category: "tarih",
+        categoryLabel: "Modern Tarih",
+        icon: "🕊️",
+        description: "Doğu ve Orta Afrika'nın kavşağında 'Bin Tepeli Ülke' Ruanda'nın başkenti Kigali, 1994 trajedisinin ardından toplumsal uzlaşma, barış hafızası ve çevre odaklı kentsel dönüşümüyle dünya tarihinde ibret ve umut sembolü olmuştur.",
+        quote: "\"Unutmamak, barışı gelecek nesillere emanet etmektir.\"",
+        figuresAndWorks: [
+          "Kigali Soykırım Anıtı",
+          "Gacaca Uzlaşma Geleneği",
+          "Umuganda Toplumsal Dayanışma",
+          "Bin Tepeli Ülke"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Ruanda'nın yeşil tepeleri üzerinde Kigali."
+      },
+      {
+        id: "livingstone",
+        city: "Victoria Şelalesi",
+        country: "Zambiya / Zimbabve",
+        region: "afrika",
+        regionLabel: "Afrika",
+        flag: "🇿🇲",
+        lat: -17.9243,
+        lng: 25.8572,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1855",
+        title: "Mosi-oa-Tunya: Gürleyen Duman ve Zambezi Havzası",
+        category: "tarih",
+        categoryLabel: "Coğrafya & Keşif",
+        icon: "🌊",
+        description: "Yerel Lozi dilinde 'Mosi-oa-Tunya' (Gürleyen Duman) olarak bilinen Victoria Şelalesi, 1,7 kilometrelik genişliğiyle dünyanın en görkemli doğa anıtlarından biri olup 1855'te David Livingstone'un Afrika seyahatnameleriyle dünyaya tanıtılmıştır.",
+        quote: "\"Böylesine görkemli bir manzarayı uçarken melekler bile hayranlıkla izlemiştir.\" — D. Livingstone",
+        figuresAndWorks: [
+          "Mosi-oa-Tunya (UNESCO)",
+          "David Livingstone (1855)",
+          "Zambezi Nehri",
+          "Lozi Krallığı Geleneği"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Zambezi Nehri üzerinde Mosi-oa-Tunya (Victoria Şelalesi)."
+      },
+      {
+        id: "grandbassam",
+        city: "Grand-Bassam",
+        country: "Fildişi Sahili",
+        region: "afrika",
+        regionLabel: "Afrika",
+        flag: "🇨🇮",
+        lat: 5.2094,
+        lng: -3.7388,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1893",
+        title: "Gine Körfezi'nin Tarihi Başkenti ve Batı Afrika Edebiyatı",
+        category: "edebiyat",
+        categoryLabel: "Tarih & Edebiyat",
+        icon: "📚",
+        description: "Fildişi Sahili'nin ilk başkenti olan Grand-Bassam, Atlantik ile lagün arasındaki tarihi mahalleleri, 1949 kadınların özgürlük yürüyüşü ve Bernard Dadié gibi Batı Afrika edebiyatının öncüleriyle UNESCO Dünya Mirası'dır.",
+        quote: "\"Kıyıdaki her rüzgar, özgürlüğün ve özgür sözün türküsünü taşır.\"",
+        figuresAndWorks: [
+          "Bernard Dadié",
+          "1949 Grand-Bassam Kadınlar Yürüyüşü",
+          "UNESCO Tarihi Kent",
+          "N'Zima Kültürü"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Gine Körfezi kıyısında tarihi Grand-Bassam."
+      },
+      {
+        id: "abusimbel",
+        city: "Ebu Simbel & Asvan",
+        country: "Mısır",
+        region: "afrika",
+        regionLabel: "Afrika & Nil",
+        flag: "🇪🇬",
+        lat: 22.3372,
+        lng: 31.6258,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "MÖ 1264",
+        title: "II. Ramses'in Kaya Tapınakları ve UNESCO Kurtarma Mucizesi",
+        category: "tarih",
+        categoryLabel: "Antik Mimari",
+        icon: "🏛️",
+        description: "Firavun II. Ramses'in Kadeş zaferi anısına kayalara oydurduğu 20 metrelik devasa Ebu Simbel Tapınakları, 1960'larda Asvan Barajı sularından kurtarılmak için bloklar halinde kesilip 65 metre yukarı taşınarak tarihin en büyük mühendislik ve koruma mucizesine sahne oldu.",
+        quote: "\"Güneş yılda iki kez tapınağın en derin kutsal odasını aydınlatır.\"",
+        figuresAndWorks: [
+          "II. Ramses Tapınağı",
+          "Kraliçe Nefertari Tapınağı",
+          "1964–1968 UNESCO Kurtarma Operasyonu",
+          "Nübye Medeniyeti"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Asvan güneyinde II. Ramses'in devasa Ebu Simbel Tapınağı."
+      },
+      {
+        id: "magadan",
+        city: "Magadan & Kolima",
+        country: "Rusya (Sibirya)",
+        region: "asya",
+        regionLabel: "Asya & Sibirya",
+        flag: "🇷🇺",
+        lat: 59.5638,
+        lng: 150.8035,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1929",
+        title: "Ohotsk Denizi'nin Kıyısı ve Varlam Şalamov'un Kolima Öyküleri",
+        category: "edebiyat",
+        categoryLabel: "Edebiyat & Tarih",
+        icon: "❄️",
+        description: "Uzak Doğu Sibirya'nın dondurucu Ohotsk kıyısındaki Magadan ve Kolima bölgesi, Rus edebiyatının en sarsıcı tanıklıklarından Varlam Şalamov'un 'Kolima Öyküleri'ne konu olmuş, insan direncinin hafıza mekanıdır.",
+        quote: "\"İnsan, buzun ortasında bile kelimelerin sıcaklığıyla hayatta kalır.\" — V. Şalamov",
+        figuresAndWorks: [
+          "Varlam Şalamov (Kolima Öyküleri)",
+          "Keder Maskesi Anıtı",
+          "Ohotsk Denizi",
+          "Uzak Doğu Sibirya"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Ohotsk Denizi kıyısında Magadan ve Sibirya dağları."
+      },
+      {
+        id: "norilsk",
+        city: "Norilsk & Taymir",
+        country: "Rusya (Arktik)",
+        region: "asya",
+        regionLabel: "Asya & Arktik",
+        flag: "🇷🇺",
+        lat: 69.3558,
+        lng: 88.1893,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1935",
+        title: "Kutup Dairesi'nin Ötesindeki En Kuzey Büyük Kent",
+        category: "tarih",
+        categoryLabel: "Coğrafya & Endüstri",
+        icon: "🧭",
+        description: "Kuzey Sibirya'nın Taymir Yarımadası'nda permafrost (donmuş toprak) üzerine kurulan Norilsk, dünyanın 100.000'den fazla nüfuslu en kuzey şehri olup Nenet ve Dolgan yerli halklarının kadim ren geyiği göç yollarının eşiğindedir.",
+        quote: "\"Kutup karanlığının ortasında insan iradesi ve doğanın gücü yüzleşir.\"",
+        figuresAndWorks: [
+          "Taymir Yarımadası",
+          "Putorana Platosu (UNESCO)",
+          "Nenet & Dolgan Kültürü",
+          "Permafrost Mühendisliği"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Kuzey Sibirya'da Taymir ve Putorana Platosu."
+      },
+      {
+        id: "ulanbator",
+        city: "Ulan Batur & Gobi",
+        country: "Moğolistan",
+        region: "asya",
+        regionLabel: "Asya & Bozkır",
+        flag: "🇲🇳",
+        lat: 47.8864,
+        lng: 106.9057,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1639",
+        title: "Bozkırın Göçebe Başkenti ve Moğolların Gizli Tarihi",
+        category: "tarih",
+        categoryLabel: "Bozkır Medeniyeti",
+        icon: "🐎",
+        description: "1639'da gezici bir Budist manastır yerleşimi (Urga) olarak kurulan Ulan Batur, Cengiz Han mirası, 'Moğolların Gizli Tarihi' destanı ve güneyindeki Gobi Çölü'nün dinozor fosil yataklarıyla Orta Asya bozkır kültürünün kalbidir.",
+        quote: "\"Ebedi Mavi Gökyüzü altında bozkır, özgürlüğün yurdudur.\"",
+        figuresAndWorks: [
+          "Moğolların Gizli Tarihi (1240)",
+          "Gandan Manastırı",
+          "Gobi Çölü",
+          "Naadam Bozkır Oyunları"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Moğolistan bozkırları ve Ulan Batur."
+      },
+      {
+        id: "taipei",
+        city: "Taipei",
+        country: "Tayvan",
+        region: "asya",
+        regionLabel: "Doğu Asya",
+        flag: "🇹🇼",
+        lat: 25.033,
+        lng: 121.5654,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "1709",
+        title: "Ulusal Saray Müzesi ve 5.000 Yıllık Doğu Asya Hazinesi",
+        category: "tarih",
+        categoryLabel: "Kültür & Müze",
+        icon: "🏺",
+        description: "Pasifik'in batı yayındaki Taipei, 700.000'e yakın kadim Çin imparatorluk el yazması, yeşim heykeli ve porselenini barındıran Ulusal Saray Müzesi ile Doğu Asya sanat ve bilim tarihinin en zengin koleksiyonlarından birine ev sahipliği yapar.",
+        quote: "\"Beş bin yıllık hat, porselen ve bilgelik tek bir çatıda nefes alır.\"",
+        figuresAndWorks: [
+          "Ulusal Saray Müzesi",
+          "Longshan Tapınağı (1738)",
+          "Austronezya Yerli Mirası",
+          "Taipei 101"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Taipei'de geleneksel tapınak mimarisi ve modern şehir."
+      },
+      {
+        id: "makassar",
+        city: "Makassar (Sulawesi)",
+        country: "Endonezya",
+        region: "asya",
+        regionLabel: "Güneydoğu Asya",
+        flag: "🇮🇩",
+        lat: -5.1477,
+        lng: 119.4327,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "16. Yüzyıl",
+        title: "Pinisi Yelkenlileri, Baharat Limanı ve La Galigo Destanı",
+        category: "edebiyat",
+        categoryLabel: "Denizcilik & Destan",
+        icon: "⛵",
+        description: "Doğu Endonezya'da Sulawesi adasının tarihi kapısı Makassar, Bugis denizcilerinin UNESCO miraslı Pinisi yelkenlileri ve dünyanın en uzun yazılı destanlarından biri olan 'I La Galigo' ile Hint-Pasifik ticaretinin yıldızıdır.",
+        quote: "\"Yelken açıldıysa geri dönülmez; denizcilik bir kaderdir.\" — Bugis Atasözü",
+        figuresAndWorks: [
+          "I La Galigo Destanı",
+          "Pinisi Ahşap Yelkenlileri (UNESCO)",
+          "Fort Rotterdam",
+          "Gowa-Tallo Sultanlığı"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Sulawesi kıyısında geleneksel Pinisi yelkenlileri."
+      },
+      {
+        id: "tashkent",
+        city: "Taşkent",
+        country: "Özbekistan",
+        region: "asya",
+        regionLabel: "Orta Asya",
+        flag: "🇺🇿",
+        lat: 41.2995,
+        lng: 69.2401,
+        pinOffsetX: "0px",
+        pinOffsetY: "0px",
+        labelShiftX: "0px",
+        year: "MÖ 2. Yüzyıl",
+        title: "İpek Yolu'nun 2.200 Yıllık Taş Kenti ve Hz. Osman Mushafı",
+        category: "tarih",
+        categoryLabel: "Türk-İslam Mirası",
+        icon: "📜",
+        description: "Antik çağda 'Şaş / Çaç' adıyla bilinen 2.200 yıllık Taşkent, İpek Yolu'nun en büyük kervan kavşaklarından biri olmuş; Hazreti İmam Külliyesi'nde muhafaza edilen 7. yüzyıl Semerkant Kûfî Mushafı (Hz. Osman Mushafı) ve Kukeldaş Medresesi ile İslam dünyasının en kıymetli merkezlerindendir.",
+        quote: "\"İpek Yolu'nun taş kapısı, ilim ve medeniyetin ebedi durağıdır.\"",
+        figuresAndWorks: [
+          "Hz. Osman Mushafı (7. Yy)",
+          "Hazreti İmam Külliyesi",
+          "Kukeldaş Medresesi",
+          "Ali Şîr Nevâî Mirası"
+        ],
+        coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85",
+        fallbackImage: "",
+        imageCaption: "Taşkent'te Hazreti İmam Külliyesi ve tarihi medreseler."
       }
     ]);
 
@@ -12253,9 +12988,38 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
         });
       }
 
+      // Pinlerin üzerinden doğrudan küreyi kaydırabilme (drag-through-pins) için pointer olay yönlendiricisi
+      window._atlasPinDragMoved = false;
+      const _activePinPointers = new Map();
+      const _forwardPointerToCanvas = (type, e) => {
+        if (!canvas || e.target === canvas || e._atlasForwarded) return;
+        try {
+          const fwd = new PointerEvent(type, {
+            pointerId: e.pointerId,
+            pointerType: e.pointerType,
+            isPrimary: e.isPrimary,
+            clientX: e.clientX,
+            clientY: e.clientY,
+            screenX: e.screenX,
+            screenY: e.screenY,
+            button: e.button,
+            buttons: e.buttons,
+            ctrlKey: e.ctrlKey,
+            shiftKey: e.shiftKey,
+            altKey: e.altKey,
+            metaKey: e.metaKey,
+            bubbles: false,
+            cancelable: true
+          });
+          fwd._atlasForwarded = true;
+          canvas.dispatchEvent(fwd);
+        } catch (_) {}
+      };
+
       // Aktif sürükleme (pointer drag) ve yakınlaştırma (wheel) durumu takibi (modül kapsamındaki isPointerDragging güncellenir)
       if (container) {
-        container.addEventListener('pointerdown', () => {
+        container.addEventListener('pointerdown', (e) => {
+          if (e._atlasForwarded) return;
           isPointerDragging = true;
           targetFlyingPov = null;
           cameraFlightEndTime = 0;
@@ -12266,6 +13030,20 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
           }
           applyDragDPRIfNeeded();
           wakeGlobeRenderer('pointerdown', 1200);
+          if (canvas && e.target !== canvas) {
+            window._atlasPinDragMoved = false;
+            _activePinPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            _forwardPointerToCanvas('pointerdown', e);
+          }
+        }, { capture: true, passive: true });
+
+        window.addEventListener('pointermove', (e) => {
+          if (e._atlasForwarded || !_activePinPointers.has(e.pointerId)) return;
+          const start = _activePinPointers.get(e.pointerId);
+          if (!window._atlasPinDragMoved && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 6) {
+            window._atlasPinDragMoved = true;
+          }
+          _forwardPointerToCanvas('pointermove', e);
         }, { capture: true, passive: true });
 
         container.addEventListener('wheel', (e) => {
@@ -12294,7 +13072,14 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
           }
         }, { capture: true, passive: true });
       }
-      const handlePointerRelease = () => {
+      const handlePointerRelease = (e) => {
+        if (e && !e._atlasForwarded && _activePinPointers.has(e.pointerId)) {
+          _forwardPointerToCanvas(e.type || 'pointerup', e);
+          _activePinPointers.delete(e.pointerId);
+          if (window._atlasPinDragMoved) {
+            setTimeout(() => { window._atlasPinDragMoved = false; }, 120);
+          }
+        }
         if (isPointerDragging) {
           isPointerDragging = false;
           document.body.classList.remove('is-pointer-dragging');
@@ -12308,10 +13093,10 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
         }
       };
       window.addEventListener('pointerup', handlePointerRelease, { capture: true, passive: true });
-      window.addEventListener('pointercancel', () => {
+      window.addEventListener('pointercancel', (e) => {
         targetFlyingPov = null;
         cameraFlightEndTime = 0;
-        handlePointerRelease();
+        handlePointerRelease(e);
       }, { capture: true, passive: true });
       window.addEventListener('blur', handlePointerRelease, { passive: true });
 
@@ -12782,6 +13567,7 @@ window.lucide={createIcons:function(opts){var r=(opts&&opts.root)||document;var 
 
       wrapper.addEventListener('click', e => {
         e.stopPropagation();
+        if (window._atlasPinDragMoved) { e.preventDefault(); return; }
         if (isRulerActive) {
           const cityName = currentLang === 'en' ? (item.city_en || item.city) : item.city;
           handleRulerPointSelection(item.lat, item.lng, cityName);
