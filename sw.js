@@ -1,108 +1,53 @@
-/* ==========================================================================
-   TÜBİTAK 3B Küresel Tarih ve Edebiyat Atlası — High-Performance Service Worker
-   Geliştirici: Bayram Akpamukçu • yardımlarıyla Sami Yusuf Maral
-   Akademik Danışman: Öğr. Gör. Dr. Ayşegül Elçi
-   ========================================================================== */
-
-const CACHE_NAME = 'atlas-3d-cache-v1';
-
-// Statik temel varlıklar
-const PRECACHE_ASSETS = [
+const CACHE_NAME = 'chronosphere-v2-300-stops';
+const SHELL_ASSETS = [
   './',
   './index.html',
-  './earth-8k.jpg',
-  'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-water.png',
-  'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png',
-  'https://cdn.jsdelivr.net/npm/three-globe/example/img/night-sky.png',
-  'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/textures/planets/earth_clouds_1024.png',
-  'https://unpkg.com/three@0.160.0/build/three.min.js',
-  'https://cdn.jsdelivr.net/npm/globe.gl@2.41.4/dist/globe.gl.min.js'
+  './css/styles.css',
+  './data/atlas-stops.js',
+  './data/atlas-wars-galleries.js',
+  './data/atlas-layers-content.js',
+  './data/world-land-lite.js',
+  './data/i18n.js',
+  './js/core/state.js',
+  './js/core/geo-utils.js',
+  './js/audio/soundscape.js',
+  './js/engine/maplibre-engine.js',
+  './js/engine/canvas2d-engine.js',
+  './js/engine/spatial-controller.js',
+  './js/ui/editorial-sheet.js',
+  './js/ui/exploration-hub.js',
+  './js/app.js'
 ];
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      // Precache what is immediately available without blocking install on failure
-      return Promise.allSettled(
-        PRECACHE_ASSETS.map((url) =>
-          cache.add(url).catch((err) => {
-            console.warn('[ServiceWorker] Precache failed for:', url, err);
-          })
-        )
-      );
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS)).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
-  const request = event.request;
-  const url = new URL(request.url);
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
 
-  // Only handle GET requests
-  if (request.method !== 'GET') return;
-
-  // 1. Navigation / HTML requests: Network-First (ensures users always see latest commits)
-  if (request.mode === 'navigate' || request.destination === 'document' || url.pathname.endsWith('.html') || url.pathname === '/') {
-    event.respondWith(
-      fetch(request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
-          }
-          return networkResponse;
-        })
-        .catch(() => {
-          return caches.match(request).then((cached) => cached || caches.match('./index.html'));
-        })
-    );
-    return;
-  }
-
-  // 2. Heavy static textures, 8K earth maps, images, and fonts: Cache-First
-  const isImage = request.destination === 'image' || /\.(png|jpg|jpeg|svg|webp|gif)(\?.*)?$/i.test(url.pathname);
-  const isFont = request.destination === 'font' || /\.(woff2|woff|ttf|otf)(\?.*)?$/i.test(url.pathname);
-  const isScriptOrStyle = request.destination === 'script' || request.destination === 'style' || /\.(js|css)(\?.*)?$/i.test(url.pathname);
-  const isCdnAsset = url.hostname.includes('jsdelivr.net') || url.hostname.includes('unpkg.com') || url.hostname.includes('gstatic.com');
-
-  if (isImage || isFont || (isScriptOrStyle && isCdnAsset)) {
-    event.respondWith(
-      caches.match(request).then((cachedResponse) => {
-        if (cachedResponse) {
-          return cachedResponse;
-        }
-        return fetch(request).then((networkResponse) => {
-          if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
-            const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
-          }
-          return networkResponse;
-        }).catch((err) => {
-          // If offline and not in cache, let caller handle
-          return cachedResponse;
-        });
-      })
-    );
-    return;
-  }
-
-  // 3. For all other requests (like Wikipedia API search or dynamic queries): Network-First
   event.respondWith(
-    fetch(request).catch(() => caches.match(request))
+    caches.match(req).then((cached) =>
+      cached || fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+        }
+        return res;
+      })
+    )
   );
 });

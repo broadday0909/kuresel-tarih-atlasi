@@ -1,11 +1,11 @@
 {
-  "name": "Küresel Tarih ve Edebiyat Atlası | World History & Literature 3D Atlas (TÜBİTAK)",
-  "short_name": "Tarih Atlası",
-  "description": "TÜBİTAK 3B Küresel Tarih ve Edebiyat Atlası: 115 küresel kültür durağı, 3 boyutlu Google Earth hibrit uydu haritası, taktik savaş simülasyonları ve interaktif edebiyat rotaları.",
-  "start_url": "./",
+  "name": "Küresel Tarih ve Edebiyat Atlası | ChronoSphere v2 (TÜBİTAK)",
+  "short_name": "Tarih Atlası v2",
+  "description": "TÜBİTAK 3B Küresel Tarih ve Edebiyat Atlası — 300 küresel kültür durağı, Google Earth 3B uydu küresi, taktik savaş simülasyonları ve edebiyat rotaları.",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#030712",
-  "theme_color": "#030712",
+  "background_color": "#04070f",
+  "theme_color": "#04070f",
   "icons": [
     {
       "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>",
