@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chronosphere-v2-300-stops';
+const CACHE_NAME = 'chronosphere-v2-cinematic-300';
 const SHELL_ASSETS = [
   './',
   './index.html',

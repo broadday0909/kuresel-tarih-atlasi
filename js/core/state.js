@@ -55,10 +55,10 @@
       .toLowerCase();
   }
 
-  // Hardware-aware Performance Governor
+  // Hardware-aware Performance Governor (Always Cinematic 3D)
   const PerformanceGovernor = {
-    mode: 'auto', // 'auto' | 'lite' | 'cinematic'
-    resolvedTier: 'balanced', // 'lite' | 'balanced' | 'cinematic'
+    mode: 'cinematic',
+    resolvedTier: 'cinematic',
     isMobile: false,
     isLowSpec: false,
     prefersReducedMotion: false,
@@ -66,45 +66,32 @@
     detect() {
       const ua = navigator.userAgent || '';
       this.isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua) || window.innerWidth < 768;
-      const mem = navigator.deviceMemory || 4;
-      const cores = navigator.hardwareConcurrency || 4;
       this.prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-      this.isLowSpec = mem <= 2 || cores <= 2 || this.prefersReducedMotion;
-      this.applyMode(this.mode);
+      this.isLowSpec = false;
+      this.applyMode('cinematic');
       return this.resolvedTier;
     },
 
-    applyMode(mode) {
-      this.mode = mode || 'auto';
-      if (this.mode === 'lite') {
-        this.resolvedTier = 'lite';
-      } else if (this.mode === 'cinematic') {
-        this.resolvedTier = 'cinematic';
-      } else {
-        if (this.isLowSpec) this.resolvedTier = 'lite';
-        else if (this.isMobile) this.resolvedTier = 'balanced';
-        else this.resolvedTier = 'cinematic';
-      }
-      document.documentElement.dataset.perf = this.resolvedTier;
+    applyMode() {
+      this.mode = 'cinematic';
+      this.resolvedTier = 'cinematic';
+      document.documentElement.dataset.perf = 'cinematic';
       return this.resolvedTier;
     },
 
     getTargetDPR() {
       const raw = window.devicePixelRatio || 1;
-      if (this.resolvedTier === 'lite') return 1;
-      if (this.isMobile) return Math.min(raw, 1.5); // Strict <= 1.5 mobile thermal & fillrate cap
-      if (this.resolvedTier === 'balanced') return Math.min(raw, 1.5);
+      if (this.isMobile) return Math.min(raw, 1.5); // Smooth mobile fillrate cap
       return Math.min(raw, 2);
     },
 
     getMaxTileCache() {
-      if (this.resolvedTier === 'lite') return 32;
-      if (this.isMobile) return 48;
-      return 120;
+      if (this.isMobile) return 64;
+      return 140;
     },
 
     allowContinuousAnimations() {
-      return this.resolvedTier !== 'lite' && !this.prefersReducedMotion;
+      return true;
     }
   };
 

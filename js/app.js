@@ -8,7 +8,7 @@
   let timelineStepIdx = 0;
   let searchActiveIdx = -1;
 
-  const ENGINE_CYCLE = ['globe3d', 'flat2d', 'lite2d'];
+  const ENGINE_CYCLE = ['globe3d', 'flat2d'];
   const THEME_CYCLE = ['hybrid', 'obsidian', 'parchment', 'blueprint'];
 
   function esc(str) {
@@ -115,7 +115,7 @@
     const engTag = document.getElementById('engineModeTag');
     const mode = Store.state.engineMode;
     if (engBtn && engTag) {
-      engTag.textContent = mode === 'globe3d' ? '3D' : (mode === 'flat2d' ? '2D' : 'LITE');
+      engTag.textContent = mode === 'flat2d' ? '2D' : '3D';
       engBtn.title = Store.t('tipEngine');
     }
 
